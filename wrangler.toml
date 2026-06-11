@@ -1,0 +1,23 @@
+name = "home-reminder"
+main = "index.js"
+compatibility_date = "2026-06-11"
+workers_dev = true
+preview_urls = true
+
+# D1 数据库（部署后填入你的 database_id）
+[[d1_databases]]
+binding = "DB"
+database_name = "home-reminder"
+database_id = "<YOUR_DATABASE_ID>"
+
+# 环境变量（敏感信息用 wrangler secret put 命令设置）
+[vars]
+BASE_URL = "https://<YOUR_WORKER_DOMAIN>"
+REMINDER_TIME = "18:00"
+SUMMARY_TIME = "22:00"
+
+# 定时任务（粒度：*/15 = 每15分钟，*/5 = 每5分钟）
+[triggers]
+crons = [
+  "*/15 * * * *"
+]
